@@ -78,3 +78,11 @@ Dart's garbage collector is optimized for creating and destroying many small, sh
 
 * **Benefit:** Since Flutter rebuilds the Widget Tree frequently (creating thousands of temporary widget objects), Dart cleans them up efficiently without causing "jank" (stuttering) in the animations.
 
+
+### How does Flutter’s widget-based architecture and Dart’s reactive rendering model ensure smooth cross-platform UI performance across Android and iOS?”
+
+* **Draws Itself:** Flutter skips the slow "bridge" to the phone's system. It draws every pixel directly using its own engine (Skia), ensuring consistency and speed.
+
+* **Native Code:** Dart compiles directly into machine code (AOT). The app runs natively on the processor, not through a slow interpreter.
+
+* **Smart Updates:** When data changes, Flutter compares the new Widget Tree to the old one. It calculates the minimal changes needed and only repaints those specific parts, keeping animations smooth.
